@@ -1,0 +1,154 @@
+spring:
+    # R2DBC Configuration for reactive PostgreSQL
+  r2dbc:
+    url: ${R2DBC_URL:r2dbc:postgresql://localhost:5432/yuxi_know}?currentSchema=agent_schema
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/yuxi_know}?currentSchema=agent_schema
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/yuxi_know}?currentSchema=agent_schema
+    user: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    default-schema: agent_schema
+    create-schemas: true
+  ai:
+    mcp:
+      client:
+        enabled: ${AGENT_MCP_ENABLED:false}
+        type: ${SPRING_AI_MCP_CLIENT_TYPE:SYNC}
+        request-timeout: ${AGENT_MCP_REQUEST_TIMEOUT:20s}
+        toolcallback:
+          enabled: true
+        annotation-scanner:
+          enabled: true
+        streamable-http:
+          connections:
+            gateway:
+              url: ${MCP_SERVICE_URL:http://localhost:8091}
+              endpoint: ${MCP_STREAMABLE_HTTP_ENDPOINT:/mcp}
+
+spring.cloud.nacos:
+  discovery:
+    server-addr: localhost:8848
+    namespace: dev
+    group: yuxi-know
+  config:
+    server-addr: localhost:8848
+    namespace: dev
+    group: yuxi-know
+    file-extension: yaml
+    import-check:
+      enabled: false
+
+dubbo:
+  application:
+    name: agent-service
+  protocol:
+    name: dubbo
+    port: 20888
+  registry:
+    address: nacos://localhost:8848
+    register-mode: interface
+    parameters:
+      namespace: dev
+      group: yuxi-know
+  provider:
+    timeout: 30000
+    retries: 0
+    version: 1.0.0
+    group: yuxi-know
+  scan:
+    base-packages: com.yuxi.agentservice
+
+
+# Spring Data Redis (for Checkpointer)
+spring.data.redis:
+  host: ${REDIS_HOST:localhost}
+  port: ${REDIS_PORT:6379}
+  database: ${REDIS_DATABASE:0}
+  password: ${REDIS_PASSWORD:}
+  timeout: 5000ms
+  lettuce:
+    pool:
+      max-active: 8
+      max-idle: 8
+      min-idle: 0
+      max-wait: -1ms
+
+# LLM Configuration
+llm:
+  default-provider: siliconflow
+  openai:
+    api-key: ${OPENAI_API_KEY:sk-xxx}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/}
+    model: ${OPENAI_MODEL:gpt-4o-mini}
+    timeout: ${OPENAI_TIMEOUT:300}
+  siliconflow:
+    api-key: ${SILICONFLOW_API_KEY:sk-empbowhyucbuccrrhhmglujrzvadotmzypubtagycqocdfys}
+    base-url: ${SILICONFLOW_BASE_URL:https://api.siliconflow.cn/v1/}
+    model: ${SILICONFLOW_MODEL:deepseek-ai/DeepSeek-V3}
+    timeout: ${SILICONFLOW_TIMEOUT:300}
+  deepseek:
+    api-key: ${DEEPSEEK_API_KEY:sk-xxx}
+    base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com/v1/}
+    model: ${DEEPSEEK_MODEL:deepseek-chat}
+    timeout: ${DEEPSEEK_TIMEOUT:300}
+  # Embedding Configuration
+  embedding:
+    provider: openai
+    api-key: ${OPENAI_API_KEY:sk-xxx}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/}
+    model: ${EMBEDDING_MODEL:text-embedding-3-small}
+    dimension: ${EMBEDDING_DIMENSION:1536}
+    timeout: ${EMBEDDING_TIMEOUT:60}
+
+# RAG Configuration
+rag:
+  top-k: ${RAG_TOP_K:20}
+  rerank-enabled: ${RAG_RERANK_ENABLED:true}
+  max-context-tokens: ${RAG_MAX_CONTEXT_TOKENS:4000}
+  chars-per-token: ${RAG_CHARS_PER_TOKEN:4}
+  milvus:
+    uri: http://${MILVUS_HOST:localhost}:${MILVUS_PORT:19530}
+    token: ${MILVUS_TOKEN:}
+    database: ${MILVUS_DATABASE:yuxi_know}
+    connect-timeout-ms: 10000
+
+# Agent Configuration
+agent:
+  graph:
+    default-id: ${AGENT_GRAPH_DEFAULT_ID:}
+  reporter:
+    sql:
+      default-timeout-seconds: ${AGENT_REPORTER_SQL_DEFAULT_TIMEOUT_SECONDS:60}
+      default-max-rows: ${AGENT_REPORTER_SQL_DEFAULT_MAX_ROWS:200}
+      max-timeout-seconds: ${AGENT_REPORTER_SQL_MAX_TIMEOUT_SECONDS:600}
+      max-rows-hard-limit: ${AGENT_REPORTER_SQL_MAX_ROWS_HARD_LIMIT:1000}
+  mcp:
+    enabled: ${AGENT_MCP_ENABLED:false}
+    base-url: ${MCP_SERVICE_URL:http://localhost:8091}
+    timeout-seconds: ${AGENT_MCP_TIMEOUT_SECONDS:10}
+  tools:
+    knowledge:
+      enabled: ${AGENT_TOOL_KNOWLEDGE_ENABLED:false}
+    web-search:
+      enabled: ${AGENT_TOOL_WEB_SEARCH_ENABLED:true}
+    calculator:
+      enabled: ${AGENT_TOOL_CALCULATOR_ENABLED:true}
+    database:
+      enabled: ${AGENT_TOOL_DATABASE_ENABLED:true}
+
+# Tavily Search API Configuration (Phase 2 Step 10)
+tavily:
+  api:
+    key: ${TAVILY_API_KEY:}
+    url: ${TAVILY_API_URL:https://api.tavily.com/search}
+
+

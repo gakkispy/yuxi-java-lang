@@ -1,0 +1,21 @@
+event:message
+data:{"sessionId":"396337b69d1c473fb52fa20e1d79f9e9","messageId":"0ea725e3952f43f0b0b472c7e30883d6","content":"deep","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"396337b69d1c473fb52fa20e1d79f9e9","messageId":"0ea725e3952f43f0b0b472c7e30883d6","content":"_","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"396337b69d1c473fb52fa20e1d79f9e9","messageId":"0ea725e3952f43f0b0b472c7e30883d6","content":"agent","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"396337b69d1c473fb52fa20e1d79f9e9","messageId":"0ea725e3952f43f0b0b472c7e30883d6","content":" smoke","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"396337b69d1c473fb52fa20e1d79f9e9","messageId":"0ea725e3952f43f0b0b472c7e30883d6","content":" ok","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"396337b69d1c473fb52fa20e1d79f9e9","messageId":"0ea725e3952f43f0b0b472c7e30883d6","content":"。","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:complete
+data:{"sessionId":"396337b69d1c473fb52fa20e1d79f9e9","messageId":"0ea725e3952f43f0b0b472c7e30883d6","content":"","role":"assistant","isComplete":true,"sources":null,"metadata":null}
+

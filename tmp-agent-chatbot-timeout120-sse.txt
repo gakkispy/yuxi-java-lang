@@ -1,0 +1,6 @@
+event:message
+data:{"sessionId":"bbd2d42e40dd435a8e6c735b8989b9eb","messageId":"5cc214caf3cd47adb0668e4ebf58aa44","content":"OK","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:complete
+data:{"sessionId":"bbd2d42e40dd435a8e6c735b8989b9eb","messageId":"5cc214caf3cd47adb0668e4ebf58aa44","content":"","role":"assistant","isComplete":true,"sources":null,"metadata":null}
+

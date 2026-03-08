@@ -1,0 +1,17 @@
+[
+  {
+    "query": "什么是知识图谱？",
+    "expectedAnswer": "知识图谱用于描述实体、关系及其语义连接，常用于检索增强和推理。",
+    "knowledgeBaseIds": [1]
+  },
+  {
+    "query": "向量检索的核心原理是什么？",
+    "expectedAnswer": "向量检索通过嵌入表示文本语义，再按向量距离计算相似度返回相关内容。",
+    "knowledgeBaseIds": [1]
+  },
+  {
+    "query": "RAG 为什么可以提升问答质量？",
+    "expectedAnswer": "RAG在生成前引入外部检索上下文，减少幻觉并提升答案可追溯性。",
+    "knowledgeBaseIds": [1]
+  }
+]

@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: doc-processing-service
+  profiles:
+    active: dev
+  r2dbc:
+    url: ${R2DBC_URL:r2dbc:postgresql://localhost:5432/yuxi_know}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/yuxi_know}
+    user: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8092}
+
+spring.cloud.nacos:
+  discovery:
+    server-addr: localhost:8848
+    namespace: public
+    group: DEFAULT_GROUP
+  config:
+    server-addr: localhost:8848
+    namespace: public
+    group: DEFAULT_GROUP
+    file-extension: yaml
+
+grpc:
+  server:
+    port: ${GRPC_SERVER_PORT:9011}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+# Document Processing Configuration
+document:
+  # Storage configuration
+  storage:
+    upload-dir: ${DOC_UPLOAD_DIR:./uploads}
+    temp-dir: ${DOC_TEMP_DIR:./temp}
+    max-file-size: ${DOC_MAX_FILE_SIZE:52428800}  # 50 MB
+  
+  # Parsing configuration
+  parsing:
+    pdf:
+      extract-images: ${DOC_PDF_EXTRACT_IMAGES:true}
+      extract-metadata: ${DOC_PDF_EXTRACT_METADATA:true}
+      ocr-scanned: ${DOC_PDF_OCR_SCANNED:true}
+    docx:
+      extract-images: ${DOC_DOCX_EXTRACT_IMAGES:true}
+      extract-tables: ${DOC_DOCX_EXTRACT_TABLES:true}
+    excel:
+      max-rows: ${DOC_EXCEL_MAX_ROWS:10000}
+      extract-formulas: ${DOC_EXCEL_EXTRACT_FORMULAS:false}
+  
+  # OCR configuration
+  ocr:
+    enabled: ${DOC_OCR_ENABLED:true}
+    engine: ${DOC_OCR_ENGINE:tesseract}  # tesseract, mineru
+    tesseract:
+      data-path: ${TESSERACT_DATA_PATH:./tessdata}
+      language: ${TESSERACT_LANGUAGE:eng+chi_sim}
+      dpi: ${TESSERACT_DPI:300}
+    mineru:
+      api-url: ${MINERU_API_URL:http://localhost:8090/api/v1/ocr}
+      timeout: ${MINERU_TIMEOUT:30}
+  
+  # Processing configuration
+  processing:
+    max-concurrent-jobs: ${DOC_MAX_CONCURRENT_JOBS:5}
+    job-timeout: ${DOC_JOB_TIMEOUT:300}  # 5 minutes
+    cleanup-completed-after: ${DOC_CLEANUP_COMPLETED:3600}  # 1 hour
+    cleanup-failed-after: ${DOC_CLEANUP_FAILED:86400}  # 24 hours
+
+# Knowledge Service Integration
+knowledge:
+  service:
+    url: ${KNOWLEDGE_SERVICE_URL:http://localhost:8084}
+    timeout: ${KNOWLEDGE_SERVICE_TIMEOUT:30}
+

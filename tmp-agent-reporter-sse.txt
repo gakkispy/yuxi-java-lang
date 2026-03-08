@@ -1,0 +1,24 @@
+event:message
+data:{"sessionId":"49426c1707f94aeb9081434f753843d4","messageId":"73400169e31a4407a77831e777a1b6e8","content":"Rep","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"49426c1707f94aeb9081434f753843d4","messageId":"73400169e31a4407a77831e777a1b6e8","content":"orter","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"49426c1707f94aeb9081434f753843d4","messageId":"73400169e31a4407a77831e777a1b6e8","content":" smoke","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"49426c1707f94aeb9081434f753843d4","messageId":"73400169e31a4407a77831e777a1b6e8","content":" test","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"49426c1707f94aeb9081434f753843d4","messageId":"73400169e31a4407a77831e777a1b6e8","content":" passed","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"49426c1707f94aeb9081434f753843d4","messageId":"73400169e31a4407a77831e777a1b6e8","content":" successfully","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"49426c1707f94aeb9081434f753843d4","messageId":"73400169e31a4407a77831e777a1b6e8","content":".","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:complete
+data:{"sessionId":"49426c1707f94aeb9081434f753843d4","messageId":"73400169e31a4407a77831e777a1b6e8","content":"","role":"assistant","isComplete":true,"sources":null,"metadata":null}
+

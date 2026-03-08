@@ -1,0 +1,193 @@
+package com.yuxi.agentservice.state;
+
+import static org.bsc.langgraph4j.state.Channels.*;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.bsc.langgraph4j.state.AgentState;
+import org.bsc.langgraph4j.state.Channel;
+
+/**
+ * ChatbotState - State definition for LangGraph4j StateGraph
+ * Represents the state of a conversation session extending AgentState
+ * 
+ * Phase 2 Step 7.2: Refactored to extend AgentState for StateGraph integration
+ */
+public class ChatbotState extends AgentState {
+    
+    // State keys
+    public static final String MESSAGES_KEY = "messages";
+    public static final String SESSION_ID_KEY = "sessionId";
+    public static final String USER_ID_KEY = "userId";
+    public static final String KB_IDS_KEY = "knowledgeBaseIds";
+    public static final String NEXT_ACTION_KEY = "nextAction";
+    public static final String METADATA_KEY = "metadata";
+    public static final String ERROR_KEY = "error";
+    public static final String COMPLETED_KEY = "completed";
+    
+    // Define state schema
+    public static final Map<String, Channel<?>> SCHEMA = Map.of(
+        MESSAGES_KEY, appender(ArrayList::new),
+        KB_IDS_KEY, Channel.of(ArrayList::new),
+        NEXT_ACTION_KEY, Channel.of(() -> "end"),
+        METADATA_KEY, Channel.of(HashMap::new),
+        ERROR_KEY, Channel.of(() -> null),
+        COMPLETED_KEY, Channel.of(() -> false)
+    );
+    
+    public ChatbotState(Map<String, Object> initData) {
+        super(initData);
+    }
+    
+    // Getter methods
+    @SuppressWarnings("unchecked")
+    public List<AgentMessage> getMessages() {
+        return this.<List<AgentMessage>>value(MESSAGES_KEY).orElse(new ArrayList<>());
+    }
+    
+    public String getSessionId() {
+        return this.<String>value(SESSION_ID_KEY).orElse(null);
+    }
+    
+    public Long getUserId() {
+        return this.<Long>value(USER_ID_KEY).orElse(null);
+    }
+    
+    @SuppressWarnings("unchecked")
+    public List<String> getKnowledgeBaseIds() {
+        return this.<List<String>>value(KB_IDS_KEY).orElse(new ArrayList<>());
+    }
+    
+    public String getNextAction() {
+        return this.<String>value(NEXT_ACTION_KEY).orElse("end");
+    }
+    
+    public void setNextAction(String action) {
+        this.data().put(NEXT_ACTION_KEY, action);
+    }
+    
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> getMetadata() {
+        return this.<Map<String, Object>>value(METADATA_KEY).orElse(new HashMap<>());
+    }
+    
+    public String getError() {
+        return this.<String>value(ERROR_KEY).orElse(null);
+    }
+    
+    public void setError(String error) {
+        this.data().put(ERROR_KEY, error);
+    }
+    
+    public Boolean getCompleted() {
+        return this.<Boolean>value(COMPLETED_KEY).orElse(false);
+    }
+    
+    public void setCompleted(boolean completed) {
+        this.data().put(COMPLETED_KEY, completed);
+    }
+    
+    /**
+     * Message record in the state
+     */
+    public static class AgentMessage implements Serializable {
+        private static final long serialVersionUID = 1L;
+        
+        private String role;        // "user", "assistant", "system"
+        private String content;
+        private Map<String, Object> metadata;
+        
+        public AgentMessage() {}
+        
+        public AgentMessage(String role, String content, Map<String, Object> metadata) {
+            this.role = role;
+            this.content = content;
+            this.metadata = metadata;
+        }
+        
+        public static Builder builder() {
+            return new Builder();
+        }
+        
+        public String getRole() { return role; }
+        public void setRole(String role) { this.role = role; }
+        
+        public String getContent() { return content; }
+        public void setContent(String content) { this.content = content; }
+        
+        public Map<String, Object> getMetadata() { return metadata; }
+        public void setMetadata(Map<String, Object> metadata) { this.metadata = metadata; }
+        
+        public static class Builder {
+            private String role;
+            private String content;
+            private Map<String, Object> metadata;
+            
+            public Builder role(String role) {
+                this.role = role;
+                return this;
+            }
+            
+            public Builder content(String content) {
+                this.content = content;
+                return this;
+            }
+            
+            public Builder metadata(Map<String, Object> metadata) {
+                this.metadata = metadata;
+                return this;
+            }
+            
+            public AgentMessage build() {
+                return new AgentMessage(role, content, metadata);
+            }
+        }
+    }
+    
+    /**
+     * Tool call record
+     */
+    public static class ToolCallRecord implements Serializable {
+        private static final long serialVersionUID = 1L;
+        
+        private String toolCallId;  // Unique ID for this tool call
+        private String toolName;
+        private String arguments;   // JSON string of arguments
+        private String result;
+        private String status;      // "pending", "completed", "failed"
+        private Long timestamp;
+        
+        public ToolCallRecord() {}
+        
+        public ToolCallRecord(String toolCallId, String toolName, String arguments, String result, String status, Long timestamp) {
+            this.toolCallId = toolCallId;
+            this.toolName = toolName;
+            this.arguments = arguments;
+            this.result = result;
+            this.status = status;
+            this.timestamp = timestamp;
+        }
+        
+        public String getToolCallId() { return toolCallId; }
+        public void setToolCallId(String toolCallId) { this.toolCallId = toolCallId; }
+        
+        public String getToolName() { return toolName; }
+        public void setToolName(String toolName) { this.toolName = toolName; }
+        
+        public String getArguments() { return arguments; }
+        public void setArguments(String arguments) { this.arguments = arguments; }
+        
+        public String getResult() { return result; }
+        public void setResult(String result) { this.result = result; }
+        
+        public String getStatus() { return status; }
+        public void setStatus(String status) { this.status = status; }
+        
+        public Long getTimestamp() { return timestamp; }
+        public void setTimestamp(Long timestamp) { this.timestamp = timestamp; }
+    }
+}

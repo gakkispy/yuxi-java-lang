@@ -1,0 +1,15 @@
+event:message
+data:{"sessionId":"0b32ef9097554216a5ab55f1b2164ba5","messageId":"b09430375c9f47e4b5e166daaf4113e4","content":"deep","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"0b32ef9097554216a5ab55f1b2164ba5","messageId":"b09430375c9f47e4b5e166daaf4113e4","content":"_","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"0b32ef9097554216a5ab55f1b2164ba5","messageId":"b09430375c9f47e4b5e166daaf4113e4","content":"agent","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"0b32ef9097554216a5ab55f1b2164ba5","messageId":"b09430375c9f47e4b5e166daaf4113e4","content":" ok","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:complete
+data:{"sessionId":"0b32ef9097554216a5ab55f1b2164ba5","messageId":"b09430375c9f47e4b5e166daaf4113e4","content":"","role":"assistant","isComplete":true,"sources":null,"metadata":null}
+

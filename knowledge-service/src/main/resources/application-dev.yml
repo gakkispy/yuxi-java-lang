@@ -1,0 +1,64 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/yuxi_know?currentSchema=knowledge_schema
+    username: postgres
+    password: postgres
+
+# Local Dubbo/Nacos configuration
+# Apache Dubbo configuration
+# Keep local defaults for easy development startup
+
+dubbo:
+  protocol:
+    port: 20884
+  registry:
+    address: nacos://localhost:8848
+    username: nacos
+    password: baidu@123
+    register-mode: interface
+    parameters:
+      group: DEFAULT_GROUP
+      namespace: public
+
+# MinIO local development
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: yuxi-knowledge
+
+knowledge:
+  graph:
+    sync-enabled: ${KNOWLEDGE_GRAPH_SYNC_ENABLED:true}
+    max-retries: ${KNOWLEDGE_GRAPH_MAX_RETRIES:3}
+    retry-delay-ms: ${KNOWLEDGE_GRAPH_RETRY_DELAY_MS:1000}
+  milvus:
+    enabled: true
+    uri: http://localhost:19530
+    token: ""
+    database: yuxi_know
+    connect-timeout-ms: 10000
+    embedding-dimension: 1024
+    index-type: IVF_FLAT
+    metric-type: COSINE
+    index-nlist: 1024
+  embedding:
+    enabled: ${KNOWLEDGE_EMBEDDING_ENABLED:${EMBEDDING_ENABLED:false}}
+    api-url: ${KNOWLEDGE_EMBEDDING_API_URL:${OPENAI_EMBEDDING_API_URL:${SILICONFLOW_EMBEDDING_API_URL:${OPENAI_API_BASE:}}}}
+    api-key: ${KNOWLEDGE_EMBEDDING_API_KEY:${OPENAI_API_KEY:${SILICONFLOW_API_KEY:}}}
+    model: ${KNOWLEDGE_EMBEDDING_MODEL:${OPENAI_EMBEDDING_MODEL:${SILICONFLOW_EMBEDDING_MODEL:BAAI/bge-m3}}}
+    timeout-ms: ${KNOWLEDGE_EMBEDDING_TIMEOUT_MS:10000}
+
+spring.cloud.nacos:
+  discovery:
+    server-addr: ${NACOS_SERVER:localhost:8848}
+    namespace: ${NACOS_NAMESPACE:public}
+    group: DEFAULT_GROUP
+  config:
+    server-addr: ${NACOS_SERVER:localhost:8848}
+    namespace: ${NACOS_NAMESPACE:public}
+    group: DEFAULT_GROUP
+    file-extension: yaml
+    import-check:
+      enabled: false

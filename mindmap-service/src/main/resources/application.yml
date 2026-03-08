@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: mindmap-service
+  profiles:
+    active: dev
+
+server:
+  port: ${SERVER_PORT:8090}
+
+spring.cloud.nacos:
+  discovery:
+    server-addr: localhost:8848
+    namespace: public
+    group: DEFAULT_GROUP
+  config:
+    server-addr: localhost:8848
+    namespace: public
+    group: DEFAULT_GROUP
+    file-extension: yaml
+
+grpc:
+  server:
+    port: ${GRPC_SERVER_PORT:9010}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

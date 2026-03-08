@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: agent-service
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.autoconfigure.vectorstore.milvus.MilvusVectorStoreAutoConfiguration
+  profiles:
+    active: dev
+
+server:
+  port: 8088
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+agent:
+  chatbot:
+    system-prompt: "你是一个有帮助的智能助手。"
+  deep:
+    system-prompt: "你是一位专家级研究员，请先规划再研究并输出结构化结论。"
+    subagents-model: "openai/gpt-4o-mini"
+    summary-trigger-tokens: 160000
+    summary-retention-ratio: 0.6
+    default-sub-agents:
+      - research
+      - evaluate
+  reporter:
+    system-prompt: "你是数据库报表助手，需基于SQL结果生成结构化报表，并在可用时生成图表。"
+    default-mcps:
+      - mcp-server-chart
+    allow-sql-tools: true
+    report-language-policy: follow-user-language
+    sql:
+      default-timeout-seconds: 60
+      default-max-rows: 200
+      max-timeout-seconds: 600
+      max-rows-hard-limit: 1000

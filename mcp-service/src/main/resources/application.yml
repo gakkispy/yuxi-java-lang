@@ -1,0 +1,129 @@
+server:
+  port: 8091
+
+spring:
+  application:
+    name: mcp-service
+  main:
+    web-application-type: reactive
+  ai:
+    mcp:
+      server:
+        enabled: true
+        protocol: STREAMABLE
+        type: SYNC
+        name: ${MCP_SERVER_NAME:Yuxi-Know MCP Server}
+        version: ${MCP_SERVER_VERSION:1.0.0}
+        streamable-http:
+          mcp-endpoint: ${MCP_SERVER_ENDPOINT:/mcp}
+        annotation-scanner:
+          enabled: true
+  
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+      config:
+        server-addr: ${NACOS_CONFIG_SERVER_ADDR:localhost:8848}
+        namespace: ${NACOS_CONFIG_NAMESPACE:public}
+        group: ${NACOS_CONFIG_GROUP:DEFAULT_GROUP}
+        file-extension: yaml
+        import-check:
+          enabled: false
+  
+  r2dbc:
+    url: r2dbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:yuxi_know}?currentSchema=mcp_schema
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
+
+    pool:
+      initial-size: 10
+      max-size: 50
+      max-idle-time: 30m
+  
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:yuxi_know}?currentSchema=mcp_schema
+    user: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
+    default-schema: mcp_schema
+    create-schemas: true
+
+# MCP Configuration
+mcp:
+  protocol:
+    version: "1.0.0"
+    name: "Yuxi-Know MCP Server"
+    
+  server:
+    max-connections: 100
+    timeout: 60
+    ping-interval: 30
+    
+  tools:
+    max-execution-time: 300  # 5 minutes
+    enable-custom-tools: true
+    allowed-operations:
+      - read
+      - write
+      - execute
+      - search
+    
+  context:
+    max-size: 10485760  # 10MB
+    max-history: 100
+    retention-days: 7
+    auto-cleanup: true
+    
+  resources:
+    max-file-size: 52428800  # 50MB
+    allowed-types:
+      - text/plain
+      - application/json
+      - application/pdf
+      - image/png
+      - image/jpeg
+    storage-path: ${MCP_STORAGE_PATH:./mcp-storage}
+    
+  security:
+    require-authentication: true
+    api-key-header: X-MCP-API-Key
+    rate-limit:
+      enabled: true
+      requests-per-minute: 60
+
+# Agent Service Integration
+agent:
+  service:
+    url: ${AGENT_SERVICE_URL:http://localhost:8088}
+    timeout: 30
+
+# Logging
+logging:
+  level:
+    com.yuxi.mcp: DEBUG
+    org.springframework.r2dbc: DEBUG
+
+dubbo:
+  application:
+    name: mcp-service
+  protocol:
+    name: dubbo
+    port: 20891
+  registry:
+    address: nacos://localhost:8848
+    parameters:
+      namespace: public
+      group: DEFAULT_GROUP
+  provider:
+    timeout: 30000
+    retries: 0
+    version: 1.0.0
+    group: DEFAULT_GROUP
+  scan:
+    base-packages: com.yuxi.mcpservice

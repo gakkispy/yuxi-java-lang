@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: system-service
+    version: 1.0.0
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:yuxi_know}
+    username: ${DB_USER:yuxi}
+    password: ${DB_PASSWORD:yuxi123}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: system_schema
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: system_schema
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        hbm2ddl.create_namespaces: true
+
+server:
+  port: 8086
+
+dubbo:
+  application:
+    name: system-service
+    version: 1.0.0
+  protocol:
+    name: dubbo
+    port: ${DUBBO_PORT:20886}
+    serialization: hessian2
+  registry:
+    address: nacos://${NACOS_SERVER:nacos:8848}
+    username: ${NACOS_USERNAME:nacos}
+    password: ${NACOS_PASSWORD:nacos}
+    group: ${NACOS_GROUP:DEFAULT_GROUP}
+    register-mode: interface
+    parameters:
+      namespace: ${NACOS_NAMESPACE:public}
+  scan:
+    base-packages: com.yuxi.systemservice.dubbo
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

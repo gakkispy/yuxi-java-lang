@@ -1,0 +1,96 @@
+spring:
+  r2dbc:
+    url: ${R2DBC_URL:r2dbc:postgresql://localhost:5432/yuxi_know?currentSchema=evaluation_schema}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/yuxi_know?currentSchema=evaluation_schema}
+    user: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    schemas: evaluation_schema
+    default-schema: evaluation_schema
+    create-schemas: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8089}
+
+spring.cloud.nacos:
+  discovery:
+    server-addr: localhost:8848
+    namespace: public
+    group: DEFAULT_GROUP
+  config:
+    server-addr: localhost:8848
+    namespace: public
+    group: DEFAULT_GROUP
+    file-extension: yaml
+
+dubbo:
+  application:
+    name: evaluation-service
+    version: 1.0.0
+  protocol:
+    name: dubbo
+    port: ${DUBBO_PORT:20889}
+    serialization: hessian2
+  registry:
+    address: nacos://${NACOS_SERVER:localhost:8848}
+    username: ${NACOS_USERNAME:nacos}
+    password: ${NACOS_PASSWORD:baidu@123}
+    group: ${NACOS_GROUP:DEFAULT_GROUP}
+    register-mode: interface
+    parameters:
+      namespace: ${NACOS_NAMESPACE:public}
+  scan:
+    base-packages: com.yuxi.systemservice.dubbo
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+# Evaluation Configuration
+evaluation:
+  # Execution settings
+  execution:
+    max-concurrent: ${EVAL_MAX_CONCURRENT:5}
+    timeout: ${EVAL_TIMEOUT:60}  # seconds
+    retry-attempts: ${EVAL_RETRY_ATTEMPTS:3}
+    retry-delay: ${EVAL_RETRY_DELAY:1000}  # ms
+  
+  # Metrics settings
+  metrics:
+    # LLM-based evaluation
+    llm-evaluator:
+      enabled: ${EVAL_LLM_ENABLED:true}
+      model: ${EVAL_LLM_MODEL:gpt-4}
+      temperature: ${EVAL_LLM_TEMPERATURE:0.0}
+      max-tokens: ${EVAL_LLM_MAX_TOKENS:500}
+    
+    # Similarity thresholds
+    similarity:
+      exact-match-threshold: ${EVAL_EXACT_MATCH:0.95}
+      high-similarity-threshold: ${EVAL_HIGH_SIM:0.85}
+      medium-similarity-threshold: ${EVAL_MEDIUM_SIM:0.70}
+    
+    # Toxicity detection
+    toxicity:
+      enabled: ${EVAL_TOXICITY_ENABLED:true}
+      threshold: ${EVAL_TOXICITY_THRESHOLD:0.7}
+  
+  # Report settings
+  reports:
+    output-dir: ${EVAL_REPORTS_DIR:./reports}
+    retention-days: ${EVAL_REPORTS_RETENTION:30}
+    formats: ${EVAL_REPORTS_FORMATS:html,json,csv}
+
+# Agent Service Integration
+agent:
+  service:
+    url: ${AGENT_SERVICE_URL:http://localhost:8088}
+    timeout: ${AGENT_SERVICE_TIMEOUT:30}
+

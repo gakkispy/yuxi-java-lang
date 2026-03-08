@@ -1,0 +1,20 @@
+This is a sample PDF content for testing document processing.
+
+Chapter 1: Introduction
+
+This document contains test content for the Yuxi-Know document processing pipeline.
+It includes multiple paragraphs and sections to test parsing capabilities.
+
+Key features:
+- Document parsing
+- Text extraction
+- OCR capabilities
+- Knowledge indexing
+
+Chapter 2: Technical Details
+
+The system should be able to extract this text and make it available for agent queries.
+This content will be used to verify the end-to-end workflow from document upload to agent interaction.
+
+Conclusion:
+If you can read this, the document processing is working correctly.

@@ -1,0 +1,62 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:yuxi_know}
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      schema: system_schema
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: system_schema
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+dubbo:
+  application:
+    name: system-service
+    version: 1.0.0
+  protocol:
+    name: dubbo
+    port: ${DUBBO_PORT:20886}
+    serialization: hessian2
+  registry:
+    address: nacos://${NACOS_SERVER:localhost:8848}
+    username: ${NACOS_USERNAME:nacos}
+    password: ${NACOS_PASSWORD:baidu@123}
+    group: ${NACOS_GROUP:DEFAULT_GROUP}
+    register-mode: interface
+    parameters:
+      namespace: ${NACOS_NAMESPACE:public}
+  scan:
+    base-packages: com.yuxi.systemservice.dubbo
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+
+spring.cloud.nacos:
+  discovery:
+    server-addr: ${NACOS_ADDR:localhost:8848}
+    namespace: ${NACOS_NAMESPACE:public}
+    group: ${NACOS_GROUP:DEFAULT_GROUP}
+    username: ${NACOS_USERNAME:nacos}
+    password: ${NACOS_PASSWORD:baidu@123}
+  config:
+    server-addr: ${NACOS_ADDR:localhost:8848}
+    namespace: ${NACOS_NAMESPACE:public}
+    group: ${NACOS_GROUP:DEFAULT_GROUP}
+    file-extension: yaml
+    refresh-enabled: true
+    username: ${NACOS_USERNAME:nacos}
+    password: ${NACOS_PASSWORD:baidu@123}
+    import-check:
+      enabled: false

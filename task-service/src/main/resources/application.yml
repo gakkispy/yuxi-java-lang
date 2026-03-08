@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: task-service
+  profiles:
+    active: dev
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 1
+
+server:
+  port: 8085
+
+spring.cloud.nacos:
+  discovery:
+    server-addr: localhost:8848
+    namespace: public
+    group: DEFAULT_GROUP
+  config:
+    server-addr: localhost:8848
+    namespace: public
+    group: DEFAULT_GROUP
+    file-extension: yaml
+
+dubbo:
+  application:
+    name: task-service
+  protocol:
+    name: dubbo
+    port: 20885
+  registry:
+    address: nacos://localhost:8848
+    parameters:
+      namespace: public
+      group: DEFAULT_GROUP
+  scan:
+    base-packages: com.yuxi.taskservice.dubbo
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+task:
+  timeout:
+    defaultSeconds: 3600
+    scan-interval-ms: 300000
+    by-type:
+      document_parse: 900
+      knowledge_parse: 1800
+      knowledge_index: 2400
+      knowledge_ingest: 1200
+  retry:
+    max-retries:
+      default: 3
+      document_parse: 2
+      knowledge_parse: 3
+      knowledge_index: 4
+      knowledge_ingest: 2
+    backoff-seconds:
+      default: 2
+      document_parse: 2
+      knowledge_parse: 3
+      knowledge_index: 4
+      knowledge_ingest: 3
+  executor:
+    enabled: true
+    poll-delay-ms: 2000
+    batch-size: 1
+    knowledge-base-url: http://localhost:8084

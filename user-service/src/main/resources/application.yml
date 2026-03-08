@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: user-service
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:yuxi_know}
+    username: ${DB_USER:yuxi}
+    password: ${DB_PASSWORD:yuxi123}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: user_schema
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: user_schema
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        hbm2ddl.create_namespaces: true
+
+server:
+  port: 8082
+
+# MinIO Configuration
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin}
+  bucket-name: ${MINIO_BUCKET:yuxi-know}
+
+spring.cloud.nacos:
+  discovery:
+    server-addr: ${NACOS_SERVER:nacos:8848}
+    namespace: ${NACOS_NAMESPACE:public}
+    group: DEFAULT_GROUP
+  config:
+    server-addr: ${NACOS_SERVER:nacos:8848}
+    namespace: ${NACOS_NAMESPACE:public}
+    group: DEFAULT_GROUP
+    file-extension: yaml
+
+# Apache Dubbo configuration
+dubbo:
+  application:
+    name: user-service
+  protocol:
+    name: dubbo
+    port: 20882
+  registry:
+    address: nacos://${NACOS_SERVER:nacos:8848}
+    register-mode: interface
+    parameters:
+      namespace: ${NACOS_NAMESPACE:public}
+      group: DEFAULT_GROUP
+  provider:
+    timeout: 5000
+    retries: 0
+    version: 1.0.0
+    group: DEFAULT_GROUP
+  scan:
+    base-packages: com.yuxi.userservice
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

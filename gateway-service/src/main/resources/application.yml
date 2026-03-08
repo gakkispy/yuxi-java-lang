@@ -1,0 +1,77 @@
+spring:
+  application:
+    name: gateway-service
+  profiles:
+    active: dev
+  cloud.gateway.server.webflux:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+
+        - id: user-service-users
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+
+        - id: user-service-departments
+          uri: lb://user-service
+          predicates:
+            - Path=/api/departments/**
+
+        - id: chat-service
+          uri: lb://chat-service
+          predicates:
+            - Path=/api/chat/**
+
+        - id: knowledge-service
+          uri: lb://knowledge-service
+          predicates:
+            - Path=/api/knowledge/**
+
+        - id: graph-service
+          uri: lb://graph-service
+          predicates:
+            - Path=/api/graph/**
+
+        - id: system-service
+          uri: lb://system-service
+          predicates:
+            - Path=/api/system/**
+
+        - id: task-service
+          uri: lb://task-service
+          predicates:
+            - Path=/api/tasks/**
+
+        - id: agent-service
+          uri: lb://agent-service
+          predicates:
+            - Path=/api/agent/**
+
+server:
+  port: ${SERVER_PORT:8000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,gateway
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.yuxi.gatewayservice: ${LOG_LEVEL:DEBUG}
+    org.springframework.cloud.gateway: INFO

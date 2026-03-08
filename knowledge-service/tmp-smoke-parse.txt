@@ -1,0 +1,2 @@
+Line1: parse smoke.
+Line2: markdown candidate.

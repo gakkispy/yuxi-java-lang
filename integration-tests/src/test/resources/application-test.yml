@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: integration-tests
+
+# Service URLs for HTTP-based testing
+agent:
+  service:
+    url: http://localhost:8088
+
+doc:
+  processing:
+    service:
+      url: http://localhost:8084
+
+evaluation:
+  service:
+    url: http://localhost:8089
+
+mcp:
+  service:
+    url: http://localhost:8090
+
+system:
+  service:
+    url: http://localhost:8086
+
+task:
+  service:
+    url: http://localhost:8085
+
+# Dubbo configuration for RPC-based testing (optional)
+dubbo:
+  application:
+    name: integration-tests
+  registry:
+    address: nacos://localhost:8848
+    parameters:
+      namespace: dev
+      group: yuxi-know
+  consumer:
+    timeout: 30000
+    check: false  # Don't check service availability at startup
+    retries: 2
+
+# Test configuration
+test:
+  timeout:
+    seconds: 30
+  retry:
+    attempts: 3
+  concurrent-users: 10
+  
+# Logging
+logging:
+  level:
+    com.yuxi: DEBUG
+    org.apache.dubbo: INFO

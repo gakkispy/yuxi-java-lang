@@ -1,0 +1,9 @@
+event:message
+data:{"sessionId":"6251e17b5d624b4e9aaf3d9e62a9bcce","messageId":"46304c2c949b4b2f8641430e8639fb4b","content":"OK","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"6251e17b5d624b4e9aaf3d9e62a9bcce","messageId":"46304c2c949b4b2f8641430e8639fb4b","content":"!","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:complete
+data:{"sessionId":"6251e17b5d624b4e9aaf3d9e62a9bcce","messageId":"46304c2c949b4b2f8641430e8639fb4b","content":"","role":"assistant","isComplete":true,"sources":null,"metadata":null}
+

@@ -1,0 +1,108 @@
+event:tool_call
+data:{"phase":"start","arguments":"{\"a\":123,\"b\":89,\"operation\":\"multiply\"}","sessionId":"84a78340-ad5f-4502-94a9-a85668691c3e","type":"tool_call","tool":"calculateOperation"}
+
+event:tool_call
+data:{"phase":"end","sessionId":"84a78340-ad5f-4502-94a9-a85668691c3e","type":"tool_call","tool":"calculateOperation"}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"计算","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"步骤如下","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"：\n\n","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"\\[","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" ","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"123","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" \\","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"times","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" ","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"89","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" \\","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"]\n\n","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"使用","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"计算","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"工具","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"得到","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"的结果","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"是","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"：\n\n","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"\\[","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" ","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"123","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" \\","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"times","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" ","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"89","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" =","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" ","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"10","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":",","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"947","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":" \\","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:message
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"]","role":"assistant","isComplete":false,"sources":null,"metadata":null}
+
+event:complete
+data:{"sessionId":"37cdcec2f9e94f0b824f5b0fa808b9c9","messageId":"55fb1c4dbc2a4bb5a6fe89b68aaabe0f","content":"","role":"assistant","isComplete":true,"sources":null,"metadata":null}
+
